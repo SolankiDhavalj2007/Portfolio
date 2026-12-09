@@ -1148,5 +1148,29 @@ a.contact-item:hover{border-color:var(--accent);background:rgba(245,124,0,.07);t
   } catch (e) {}
 })();
 </script>
+  <script>
+/* Nav text roll: har menu link ke text ko roll animation me wrap karta hai */
+(function () {
+  var links = document.querySelectorAll('.nav-link, .nav-cta, .mobile-menu a');
+  links.forEach(function (a) {
+    if (a.querySelector('.roll')) return;
+    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue.trim() && !n.parentNode.closest('svg')) nodes.push(n);
+    }
+    nodes.forEach(function (t) {
+      var text = t.nodeValue.trim();
+      var roll = document.createElement('span');
+      roll.className = 'roll';
+      roll.setAttribute('data-text', text);
+      var inner = document.createElement('span');
+      inner.textContent = text;
+      roll.appendChild(inner);
+      t.parentNode.replaceChild(roll, t);
+    });
+  });
+})();
+</script>
 </body>
 </html>
